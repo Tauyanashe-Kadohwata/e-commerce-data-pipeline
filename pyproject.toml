@@ -1,0 +1,18 @@
+[project]
+name = "ecommerce-pipeline"
+version = "0.1.0"
+description = "E-commerce ETL Pipeline"
+readme = "README.md"
+requires-python = ">=3.9"
+dependencies = [
+    "pandas",
+    "numpy",
+    "psycopg2-binary",
+    "pydantic-settings",
+    "python-dotenv"
+]
+
+[tool.uv]
+dev-dependencies = [
+    "pytest"
+]
