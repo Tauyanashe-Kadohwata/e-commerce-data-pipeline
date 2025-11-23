@@ -17,5 +17,4 @@ class Settings(BaseSettings):
         "extra": "ignore"
     }
 
-# 👇 THIS LINE IS CRITICAL. YOU ARE LIKELY MISSING THIS.
 settings = Settings()

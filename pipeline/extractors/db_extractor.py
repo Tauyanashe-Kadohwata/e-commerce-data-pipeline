@@ -1,14 +1,12 @@
 import psycopg2
 import pandas as pd
+import contextlib
+import warnings
 from pipeline.utils.config import settings
+from pipeline.utils import get_db_engine
 
 class DBExtractor:
-    """
-    Extracts reference data (Customers, Products) from PostgreSQL.
-    """
-
     def __init__(self):
-        # The connection string/params from the settings
         self.conn_params = {
             "host": settings.db_host,
             "port": settings.db_port,
@@ -17,25 +15,24 @@ class DBExtractor:
             "dbname": settings.db_name
         }
 
+    @contextlib.contextmanager
     def get_connection(self):
-        """Helper to create a new connection."""
-        return psycopg2.connect(**self.conn_params)
+        conn = psycopg2.connect(**self.conn_params)
+        try:
+            yield conn
+        finally:
+            conn.close()
 
     def get_customers(self) -> pd.DataFrame:
-        """
-        Fetches the 'customers' table.
-        """
         query = "SELECT * FROM customers;"
-        
-        # Context Manager
         with self.get_connection() as conn:
-            return pd.read_sql(query, conn)
+            with warnings.catch_warnings():
+                warnings.simplefilter("ignore")
+                return pd.read_sql(query, conn)
 
     def get_products(self) -> pd.DataFrame:
-        """
-        Fetches the 'products' table.
-        """
         query = "SELECT * FROM products;"
-        
         with self.get_connection() as conn:
-            return pd.read_sql(query, conn)
+            with warnings.catch_warnings():
+                warnings.simplefilter("ignore")
+                return pd.read_sql(query, conn)
