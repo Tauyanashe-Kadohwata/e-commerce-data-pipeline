@@ -1,34 +1,40 @@
 from pipeline.utils.config import settings
-from pipeline.extractors.file_extractor import FileExtractor
-from pipeline.extractors.db_extractor import DBExtractor
-from pipeline.transformers.sales_transformer import SalesTransformer
-from pipeline.loaders.file_loader import FileLoader
+from pipeline.extractors import FileExtractor, DBExtractor
+from pipeline.transformers import SalesTransformer
+from pipeline.loaders import FileLoader
+from pipeline.utils.logging_setup import logger
 
 def run_pipeline():
-    print("Starting E-commerce ETL Pipeline")
-
-    # --- EXTRACT ---
-    print("\n[1/3] Extracting Data...")
-    
-    # Get Events from Zips
+    """Main function to run the ETL pipeline for e-commerce sales data.
+    Steps:
+    1. Extract data from files and database.
+    2. Transform data to generate sales reports.
+    3. Load reports into CSV files, partitioned by product category.
+    Args:
+        None
+    Returns:
+        None
+    """
+    logger.info("Starting E-commerce ETL Pipeline")
+    logger.info("[1/3] Extracting Data")
+   
     file_extractor = FileExtractor(data_dir=settings.data_path)
     events_df = file_extractor.extract()
     
     if events_df.empty:
-        print("No events found. Stopping.")
+        logger.error("Critical: No events found. Stopping.")
         return
 
-    # Get Context from DB
-    db_extractor = DBExtractor()
     try:
-        customers_df = db_extractor.get_customers()
-        products_df = db_extractor.get_products()
+        with DBExtractor() as db_extractor:
+            customers_df = db_extractor.get_customers()
+            products_df = db_extractor.get_products()
+            
     except Exception as e:
-        print(f"Database extraction failed: {e}")
+        logger.error(f"Critical: Database extraction failed: {e}")
         return
 
-    # ---TRANSFORM ---
-    print("\n[2/3] Transforming Data...")
+    logger.info("[2/3] Transforming Data")
     transformer = SalesTransformer()
     final_report = transformer.transform(
         events_df=events_df, 
@@ -36,14 +42,11 @@ def run_pipeline():
         products_df=products_df
     )
 
-    # ---LOAD ---
-    print("\n[3/3] Loading Data...")
+    logger.info("[3/3] Loading Data")
     loader = FileLoader(output_dir="reports")
     
-    # 1. Saving the Master Report (All data)
     loader.load(final_report, "final_sales_report.csv")
-
-    # 2. Saving the Split Reports (Bonus Task)
+    
     loader.load_split_reports(final_report, split_by_col="category")
 
-    print("\n Pipeline finished successfully!")
+    logger.info("Pipeline finished successfully.")

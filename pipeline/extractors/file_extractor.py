@@ -1,72 +1,52 @@
-import os
 import json
 import zipfile
 import io
 import pandas as pd
-from typing import List, Dict
-from pipeline.extractors.interface import IExtractor
 from pathlib import Path
+from typing import List, Dict, Any
+from pipeline.extractors.interface import IExtractor
+from pipeline.utils.logging_setup import logger
 
 class FileExtractor(IExtractor):
+    """Extractor to read and process nested zip files containing JSON data.
+    Reads master zip files from a specified directory, extracts daily zip files within them,
+    and loads JSON data into a pandas DataFrame.
+    Args:
+        data_dir (str): Directory containing the master zip files.
+    Returns:
+        pd.DataFrame: DataFrame containing all extracted events.
     """
-    Concrete implementation of IExtractor for the File System.
-    It handles nested zip archives:
-    Master Zip -> Daily Zip (in memory) -> JSON parts.
-    """
-
     def __init__(self, data_dir: str):
-        """
-        :param data_dir: The absolute path to the 'data' directory.
-        """
         self.data_dir = Path(data_dir)
 
     def extract(self) -> pd.DataFrame:
-        """
-        Reads all nested event data and returns a single combined DataFrame.
-        """
-        print(f"Starting extraction from: {self.data_dir}")
+        logger.info(f"Starting extraction from: {self.data_dir}")
         
-        all_events: List[Dict[str, any]] = []
-        
-        # 1. Find all Master Zip files (e.g., events_week_42.zip)
+        all_events: List[Dict[str, Any]] = []
         master_zip_files = list(self.data_dir.glob("*.zip"))
         
         if not master_zip_files:
-            print("⚠️  No zip files found!")
+            logger.warning("No zip files found!")
             return pd.DataFrame()
 
         for master_path in master_zip_files:
-            print(f"  ↳ Processing master archive: {master_path.name}")
+            logger.info(f"Processing master archive: {master_path.name}")
             
-            # 2. Open the Master Zip
-            with zipfile.ZipFile(master_path, "r") as master_zip:
-                
-                # List files inside the master zip
-                for inner_filename in master_zip.namelist():
-                    
-                    # We only care about the daily zip files inside
-                    if inner_filename.endswith(".zip"):
-                        
-                        # 3. Read the inner zip bytes into RAM
-                        inner_zip_bytes = master_zip.read(inner_filename)
-                        daily_zip_buffer = io.BytesIO(inner_zip_bytes)
-                        
-                        # 4. Open the Daily Zip from RAM
-                        with zipfile.ZipFile(daily_zip_buffer) as daily_zip:
+            try:
+                with zipfile.ZipFile(master_path, "r") as master_zip:
+                    for inner_filename in master_zip.namelist():
+                        if inner_filename.endswith(".zip"):
+                            inner_zip_bytes = master_zip.read(inner_filename)
+                            daily_zip_buffer = io.BytesIO(inner_zip_bytes)
                             
-                            # 5. Iterate through the JSON part files
-                            for json_filename in daily_zip.namelist():
-                                if json_filename.endswith(".json"):
-                                    
-                                    # Read and Parse JSON
-                                    with daily_zip.open(json_filename) as f:
-                                        # json.load reads directly from the file-like object
-                                        data_part = json.load(f)
-                                        
-                                        # Add the list of events to our master list
-                                        all_events.extend(data_part)
+                            with zipfile.ZipFile(daily_zip_buffer) as daily_zip:
+                                for json_filename in daily_zip.namelist():
+                                    if json_filename.endswith(".json"):
+                                        with daily_zip.open(json_filename) as f:
+                                            data_part = json.load(f)
+                                            all_events.extend(data_part)
+            except Exception as e:
+                logger.error(f"Failed to process {master_path.name}: {e}")
 
-        print(f"Extraction complete. Loaded {len(all_events)} events.")
-        
-        # 6. Convert the list of dictionaries to a Pandas DataFrame
+        logger.info(f"Extraction complete. Loaded {len(all_events)} events.")
         return pd.DataFrame(all_events)

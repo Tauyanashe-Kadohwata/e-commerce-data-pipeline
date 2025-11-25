@@ -1,6 +1,5 @@
 __pycache__
 .venv
-.env
 data/
 reports/
 .pytest_cache

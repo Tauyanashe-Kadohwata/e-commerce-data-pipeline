@@ -1,3 +1,5 @@
+Ready for Mentor Review - [Tauyanashe Kadohwata]
+
 E-commerce Data Pipeline
 This project is a Python-based ETL (Extract, Transform, Load) pipeline designed to process e-commerce event logs and generate sales performance reports. It handles high-volume, compressed raw data and enriches it with business context from a relational database.
 

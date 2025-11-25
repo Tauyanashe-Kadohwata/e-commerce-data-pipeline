@@ -9,7 +9,9 @@ dependencies = [
     "numpy",
     "psycopg2-binary",
     "pydantic-settings",
-    "python-dotenv"
+    "python-dotenv",
+    "types-psycopg2>=2.9.21.20251012",
+    "sqlalchemy>=2.0.44",
 ]
 
 [tool.uv]
