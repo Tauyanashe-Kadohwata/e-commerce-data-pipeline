@@ -21,3 +21,49 @@
 2025-11-23 14:18:36 - INFO - Saving partition: sales_report_home.csv
 2025-11-23 14:18:36 - INFO - Partitioning complete. Created 5 files.
 2025-11-23 14:18:36 - INFO - Pipeline finished successfully.
+2025-11-24 13:16:12 - INFO - Starting E-commerce ETL Pipeline
+2025-11-24 13:16:12 - INFO - [1/3] Extracting Data
+2025-11-24 13:16:12 - INFO - Starting extraction from: C:\Users\CEM\Documents\e-commerce-data-pipeline\data
+2025-11-24 13:16:12 - INFO - Processing master archive: events_week_43.zip
+2025-11-24 13:16:12 - INFO - Processing master archive: events_week_44.zip
+2025-11-24 13:16:12 - INFO - Processing master archive: events_week_45.zip
+2025-11-24 13:16:12 - INFO - Processing master archive: events_week_46.zip
+2025-11-24 13:16:12 - INFO - Extraction complete. Loaded 14000 events.
+2025-11-24 13:16:13 - INFO - [2/3] Transforming Data
+2025-11-24 13:16:13 - INFO - Starting Transformation Logic. Input Events: 14000
+2025-11-24 13:16:13 - INFO - Found 688 purchase events
+2025-11-24 13:16:13 - INFO - Transformation complete. Final Report has 15 rows.
+2025-11-24 13:16:13 - INFO - [3/3] Loading Data
+2025-11-24 13:16:13 - INFO - Saving report to: reports\final_sales_report.csv
+2025-11-24 13:16:13 - INFO - Save complete.
+2025-11-24 13:16:13 - INFO - Partitioning report by 'category'...
+2025-11-24 13:16:13 - INFO - Saving partition: sales_report_apparel.csv
+2025-11-24 13:16:13 - INFO - Saving partition: sales_report_books.csv
+2025-11-24 13:16:13 - INFO - Saving partition: sales_report_clothing.csv
+2025-11-24 13:16:13 - INFO - Saving partition: sales_report_electronics.csv
+2025-11-24 13:16:13 - INFO - Saving partition: sales_report_home.csv
+2025-11-24 13:16:13 - INFO - Partitioning complete. Created 5 files.
+2025-11-24 13:16:13 - INFO - Pipeline finished successfully.
+2025-11-24 13:35:00 - INFO - Starting E-commerce ETL Pipeline
+2025-11-24 13:35:00 - INFO - [1/3] Extracting Data
+2025-11-24 13:35:00 - INFO - Starting extraction from: C:\Users\CEM\Documents\e-commerce-data-pipeline\data
+2025-11-24 13:35:00 - INFO - Processing master archive: events_week_43.zip
+2025-11-24 13:35:00 - INFO - Processing master archive: events_week_44.zip
+2025-11-24 13:35:00 - INFO - Processing master archive: events_week_45.zip
+2025-11-24 13:35:00 - INFO - Processing master archive: events_week_46.zip
+2025-11-24 13:35:00 - INFO - Extraction complete. Loaded 14000 events.
+2025-11-24 13:35:01 - INFO - [2/3] Transforming Data
+2025-11-24 13:35:01 - INFO - Starting Transformation Logic. Input Events: 14000
+2025-11-24 13:35:01 - INFO - Found 688 purchase events
+2025-11-24 13:35:01 - INFO - Transformation complete. Final Report has 15 rows.
+2025-11-24 13:35:01 - INFO - [3/3] Loading Data
+2025-11-24 13:35:01 - INFO - Saving report to: reports\final_sales_report.csv
+2025-11-24 13:35:01 - INFO - Save complete.
+2025-11-24 13:35:01 - INFO - Partitioning report by 'category'...
+2025-11-24 13:35:01 - INFO - Saving partition: sales_report_apparel.csv
+2025-11-24 13:35:01 - INFO - Saving partition: sales_report_books.csv
+2025-11-24 13:35:01 - INFO - Saving partition: sales_report_clothing.csv
+2025-11-24 13:35:01 - INFO - Saving partition: sales_report_electronics.csv
+2025-11-24 13:35:01 - INFO - Saving partition: sales_report_home.csv
+2025-11-24 13:35:01 - INFO - Partitioning complete. Created 5 files.
+2025-11-24 13:35:01 - INFO - Pipeline finished successfully.

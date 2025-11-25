@@ -4,6 +4,7 @@ import pandas as pd
 class ILoader(ABC):
     """
     Interface for data loading (saving).
+    Defines the contract for loading data into a specified destination.
     """
     
     @abstractmethod

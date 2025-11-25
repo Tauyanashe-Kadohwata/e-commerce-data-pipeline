@@ -3,6 +3,13 @@ from pipeline.transformers.interface import ITransformer
 from pipeline.utils import logger
 
 class SalesTransformer(ITransformer):
+    """
+    Transformer to process sales events and generate sales reports.
+    Args:
+        ITransformer (_type_): _description_
+    Returns:
+        Transformed data from dataframes
+    """
     def transform(
         self, 
         events_df: pd.DataFrame, 
@@ -12,7 +19,6 @@ class SalesTransformer(ITransformer):
         
         logger.info(f"Starting Transformation Logic. Input Events: {len(events_df)}")
 
-        # 1. Filter
         purchases = events_df[events_df["event_type"] == "purchase"].copy()
         logger.info(f"Found {len(purchases)} purchase events")
 
@@ -20,13 +26,11 @@ class SalesTransformer(ITransformer):
             logger.warning("Warning: No purchase events found!")
             return pd.DataFrame()
 
-        # 2. Clean Data Types
         purchases["product_id"] = purchases["product_id"].astype(str)
         purchases["customer_id"] = purchases["customer_id"].astype(str)
         products_df["product_id"] = products_df["product_id"].astype(str)
         customers_df["customer_id"] = customers_df["customer_id"].astype(str)
 
-        # 3. Enrich
         merged_with_products = purchases.merge(products_df, on="product_id", how="left")
         
         missing_products = merged_with_products[merged_with_products["price"].isna()]
@@ -39,7 +43,6 @@ class SalesTransformer(ITransformer):
         if not missing_customers.empty:
              logger.warning(f"MISMATCH: {len(missing_customers)} purchases missing Customer IDs.")
 
-        # 4. Calculate and Aggregate
         full_data["quantity"] = full_data["quantity"].fillna(1)
         full_data["total_revenue"] = full_data["quantity"] * full_data["price"]
 

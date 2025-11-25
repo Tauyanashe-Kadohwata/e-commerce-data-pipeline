@@ -5,6 +5,11 @@ from pipeline.loaders.interface import ILoader
 from pipeline.utils import logger
 
 class FileLoader(ILoader):
+    """_summary_
+    Args:
+        ILoader (_type_): _description_
+        Loads sales report dataframes to CSV files in a specified directory.
+    """
     def __init__(self, output_dir: str):
         self.output_dir = Path(output_dir)
         self.output_dir.mkdir(parents=True, exist_ok=True)

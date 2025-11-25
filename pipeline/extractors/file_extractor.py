@@ -8,6 +8,14 @@ from pipeline.extractors.interface import IExtractor
 from pipeline.utils.logging_setup import logger
 
 class FileExtractor(IExtractor):
+    """Extractor to read and process nested zip files containing JSON data.
+    Reads master zip files from a specified directory, extracts daily zip files within them,
+    and loads JSON data into a pandas DataFrame.
+    Args:
+        data_dir (str): Directory containing the master zip files.
+    Returns:
+        pd.DataFrame: DataFrame containing all extracted events.
+    """
     def __init__(self, data_dir: str):
         self.data_dir = Path(data_dir)
 

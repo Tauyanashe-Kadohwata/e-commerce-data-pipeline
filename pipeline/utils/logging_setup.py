@@ -5,6 +5,11 @@ import os
 def setup_logger(name: str = "ecommerce_pipeline", log_file: str = "pipeline.log"):
     """
     Sets up a logger that writes to console (stdout) and a file.
+    Args:
+        name (str): Name of the logger.
+        log_file (str): Path to the log file.
+    Returns:
+        logging.Logger: Configured logger instance.
     """
     logger = logging.getLogger(name)
     logger.setLevel(logging.INFO)
